@@ -1,0 +1,17 @@
+### Variables
+@baseUrl = http://localhost:3000/api
+@username = test_user_123
+
+### 1. Log a new habit (This will also call Groq AI)
+POST {{baseUrl}}/habits
+Content-Type: application/json
+
+{
+  "username": "{{username}}",
+  "activity": "I just ran 5 kilometers"
+}
+
+###
+
+### 2. Get habit history and AI advice
+GET {{baseUrl}}/habits/{{username}}
